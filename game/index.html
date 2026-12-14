@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — The ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #0b0f14; color: #e8e3d3; }
+  body { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  #app { width: 1280px; height: 720px; margin: 0 auto; padding: 10px 18px; overflow: hidden;
+         background: radial-gradient(1100px 520px at 50% -10%, #1d2b3a 0%, #0b0f14 62%); }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  h1 { margin: 0; font-size: 27px; letter-spacing: .04em; color: #f4d58a; white-space: nowrap; }
+  h1 .sub { color: #9fc7e8; font-size: 16px; letter-spacing: .14em; }
+  #seedline { font-size: 14px; color: #b9c6d4; white-space: nowrap; }
+  #seedline b { color: #fff; }
+  main { display: grid; grid-template-columns: 812px 1fr; gap: 14px; margin-top: 7px; }
+  #mapbox { border: 2px solid #48627c; border-radius: 8px; background: #101820; padding: 8px 10px; }
+  #map { margin: 0; font-size: 17px; line-height: 1.22; letter-spacing: 1.35px; white-space: pre; }
+  .wall { color: #6f87a0; } .ice { color: #aee6ff; } .scree { color: #c9a86a; }
+  .path { color: #8a97a5; } .tree { color: #62b06f; } .hazard { color: #ff9d6c; }
+  .player { color: #ffe45e; font-weight: 700; background: #4a3d00; }
+  .enemy { color: #ff6b6b; font-weight: 700; } .gear { color: #7df0c8; font-weight: 700; }
+  .quest { color: #f4a7ff; font-weight: 700; } .shrine { color: #ffd166; font-weight: 700; }
+  .regionnum { color: #5f7891; } .changed { color: #ffb35c; font-weight: 700; }
+  aside { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .panel { border: 1.5px solid #3c546e; border-radius: 8px; background: #121c26; padding: 6px 10px; }
+  .panel h2 { margin: 0 0 4px; font-size: 12.5px; letter-spacing: .16em; color: #9fc7e8; }
+  .panel p { margin: 1px 0; font-size: 12.9px; line-height: 1.28; }
+  .hpbar { color: #ff8f8f; letter-spacing: 1px; }
+  .ok { color: #8fe3a8; } .warn { color: #ffb35c; } .bad { color: #ff6b6b; }
+  #choices p { margin: 3px 0; }
+  kbd { background: #24344a; border: 1px solid #5b7b9c; border-bottom-width: 3px; border-radius: 4px;
+        padding: 0 5px; color: #fff; font-family: inherit; }
+  #log p { font-size: 13px; color: #cfd8e2; }
+  footer { margin-top: 7px; display: flex; justify-content: space-between; gap: 18px;
+           font-size: 12.5px; color: #93a5b8; }
+  #overlay { position: fixed; inset: 0; display: none; place-items: center; background: rgba(5,8,12,.72); }
+  #overlay .card { width: 720px; border: 2px solid #f4d58a; border-radius: 12px; background: #101820;
+                   padding: 26px 34px; text-align: center; }
+  #overlay h2 { margin: 4px 0 10px; font-size: 34px; color: #f4d58a; }
+  #overlay pre { color: #9fc7e8; line-height: 1.25; }
+  #overlay p { font-size: 16px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div id="app" aria-label="When the Mountain Calls, an ASCII roguelike. Move with arrow keys or WASD.">
+  <header>
+    <h1>WHEN THE MOUNTAIN CALLS <span class="sub">· THE ASCII ROGUELIKE</span></h1>
+    <div id="seedline"></div>
+  </header>
+  <main>
+    <section id="mapbox"><pre id="map" aria-label="ASCII map of the nine-region mountain pass"></pre></section>
+    <aside>
+      <section class="panel" id="quest"></section>
+      <section class="panel" id="status"></section>
+      <section class="panel" id="choices"></section>
+      <section class="panel" id="log"></section>
+    </aside>
+  </main>
+  <footer>
+    <span>Move <kbd>WASD</kbd>/<kbd>←↑↓→</kbd> · bump = strike · <kbd>1</kbd> spear <kbd>2</kbd> stone <kbd>3</kbd> brace <kbd>4</kbd> gear trick · <kbd>.</kbd> wait <kbd>F</kbd> eat <kbd>R</kbd> new seed</span>
+    <span>Art: original ASCII drawn in code — no external asset pack.</span>
+  </footer>
+</div>
+<div id="overlay"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
